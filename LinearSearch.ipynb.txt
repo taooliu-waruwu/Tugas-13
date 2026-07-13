@@ -1,0 +1,54 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 8,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "BcB_ZIwClbiH",
+        "outputId": "4d6f0349-b04e-4a0a-8ad1-77cb7243ebfa"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "4\n"
+          ]
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © AppMillers. All rights reserved.\n",
+        "\n",
+        "# Searching algorithms - Linear Search\n",
+        "\n",
+        "def linearSearch(array, value):\n",
+        "    for i in range(len(array)):\n",
+        "        if array[i] == value:\n",
+        "            return i\n",
+        "    return -1\n",
+        "\n",
+        "\n",
+        "\n",
+        "print(linearSearch([20,40,30,50,90], 90))"
+      ]
+    }
+  ]
+}

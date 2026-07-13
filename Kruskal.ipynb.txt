@@ -1,0 +1,116 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 384
+        },
+        "id": "BcB_ZIwClbiH",
+        "outputId": "9781eaf9-c4d5-4f09-c715-9887c0a57618"
+      },
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "ModuleNotFoundError",
+          "evalue": "No module named 'DisjointSet'",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mModuleNotFoundError\u001b[0m                       Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_1162/3466016488.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      3\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      4\u001b[0m \u001b[0;31m# Kruskal Algorithm  in Python\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m----> 5\u001b[0;31m \u001b[0;32mimport\u001b[0m \u001b[0mDisjointSet\u001b[0m \u001b[0;32mas\u001b[0m \u001b[0mdst\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m      6\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m      7\u001b[0m \u001b[0;32mclass\u001b[0m \u001b[0mGraph\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mModuleNotFoundError\u001b[0m: No module named 'DisjointSet'",
+            "",
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0;32m\nNOTE: If your import is failing due to a missing package, you can\nmanually install dependencies using either !pip or !apt.\n\nTo view examples of installing some common dependencies, click the\n\"Open Examples\" button below.\n\u001b[0;31m---------------------------------------------------------------------------\u001b[0m\n"
+          ],
+          "errorDetails": {
+            "actions": [
+              {
+                "action": "open_url",
+                "actionText": "Open Examples",
+                "url": "/notebooks/snippets/importing_libraries.ipynb"
+              }
+            ]
+          }
+        }
+      ],
+      "source": [
+        "#   Created by Elshad Karimov\n",
+        "#   Copyright © 2021 AppMillers. All rights reserved.\n",
+        "\n",
+        "# Kruskal Algorithm  in Python\n",
+        "import DisjointSet as dst\n",
+        "\n",
+        "class Graph:\n",
+        "    def __init__(self, vertices):\n",
+        "        self.V = vertices\n",
+        "        self.graph = []\n",
+        "        self.nodes = []\n",
+        "        self.MST = []\n",
+        "\n",
+        "    def addEdge(self, s, d, w):\n",
+        "        self.graph.append([s, d, w])\n",
+        "\n",
+        "    def addNode(self, value):\n",
+        "        self.nodes.append(value)\n",
+        "\n",
+        "    def printSolution(self,s,d,w):\n",
+        "        for s, d, w in self.MST:\n",
+        "            print(\"%s - %s: %s\" % (s, d, w))\n",
+        "\n",
+        "    def kruskalAlgo(self):\n",
+        "        i, e = 0, 0\n",
+        "        ds = dst.DisjointSet(self.nodes)\n",
+        "        self.graph = sorted(self.graph, key=lambda item: item[2])\n",
+        "        while e < self.V - 1:\n",
+        "            s, d, w = self.graph[i]\n",
+        "            i += 1\n",
+        "            x = ds.find(s)\n",
+        "            y = ds.find(d)\n",
+        "            if x != y:\n",
+        "                e += 1\n",
+        "                self.MST.append([s,d,w])\n",
+        "                ds.union(x,y)\n",
+        "        self.printSolution(s,d,w)\n",
+        "\n",
+        "g = Graph(5)\n",
+        "g.addNode(\"A\")\n",
+        "g.addNode(\"B\")\n",
+        "g.addNode(\"C\")\n",
+        "g.addNode(\"D\")\n",
+        "g.addNode(\"E\")\n",
+        "g.addEdge(\"A\", \"B\", 5)\n",
+        "g.addEdge(\"A\", \"C\", 13)\n",
+        "g.addEdge(\"A\", \"E\", 15)\n",
+        "g.addEdge(\"B\", \"A\", 5)\n",
+        "g.addEdge(\"B\", \"C\", 10)\n",
+        "g.addEdge(\"B\", \"D\", 8)\n",
+        "g.addEdge(\"C\", \"A\", 13)\n",
+        "g.addEdge(\"C\", \"B\", 10)\n",
+        "g.addEdge(\"C\", \"E\", 20)\n",
+        "g.addEdge(\"C\", \"D\", 6)\n",
+        "g.addEdge(\"D\", \"B\", 8)\n",
+        "g.addEdge(\"D\", \"C\", 6)\n",
+        "g.addEdge(\"E\", \"A\", 15)\n",
+        "g.addEdge(\"E\", \"C\", 20)\n",
+        "\n",
+        "g.kruskalAlgo()"
+      ]
+    }
+  ]
+}
